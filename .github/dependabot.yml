@@ -1,4 +1,6 @@
 version: 2
+# Groups take minor and patch updates only; each major gets its own PR, so one breaking upgrade
+# cannot block the rest.
 updates:
   - package-ecosystem: gradle
     directory: /
@@ -7,9 +9,16 @@ updates:
       day: monday
     open-pull-requests-limit: 5
     labels: [dependencies]
+    ignore:
+      # Spring Boot stays on 4.1 and springdoc on 3.2.0 (3.2.1 is already built on Boot 4.2) until a
+      # released mybatis-spring-boot-starter supports Boot 4.2. Then delete both entries.
+      - dependency-name: "org.springframework.boot*"
+        update-types: ["version-update:semver-minor", "version-update:semver-major"]
+      - dependency-name: "org.springdoc:*"
     groups:
       gradle:
         patterns: ["*"]
+        update-types: [minor, patch]
   - package-ecosystem: bun
     directory: /frontend
     schedule:
@@ -20,6 +29,7 @@ updates:
     groups:
       bun:
         patterns: ["*"]
+        update-types: [minor, patch]
   # The Dockerfiles live under docker/; pointing this at / made every weekly run fail with
   # "No Dockerfiles nor Kubernetes YAML found in /".
   - package-ecosystem: docker
@@ -32,6 +42,7 @@ updates:
     groups:
       docker:
         patterns: ["*"]
+        update-types: [minor, patch]
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -42,6 +53,7 @@ updates:
     groups:
       github-actions:
         patterns: ["*"]
+        update-types: [minor, patch]
   - package-ecosystem: docker-compose
     directory: /
     schedule:
@@ -56,3 +68,4 @@ updates:
     groups:
       docker-compose:
         patterns: ["*"]
+        update-types: [minor, patch]
