@@ -6,13 +6,13 @@ java                 = "26"
 springBoot           = "4.1.2"
 mybatisSpringBoot    = "4.1.0"
 springdoc            = "3.2.0"
-ojdbc                = "23.26.3.0.0"
+ojdbc                = "23.26.4.0.0"
 mysql                = "26.10.0"   # ahead of Boot-managed 9.7.0
-flyway               = "13.11.1"   # ahead of Boot-managed 12.4.0
+flyway               = "13.15.0"   # ahead of Boot-managed 12.4.0
 archunit             = "1.5.1"
 testcontainers       = "2.0.5"   # not managed by the Boot 4 BOM, so pinned here
-spotless             = "8.10.4"
-versionsPlugin       = "0.66.0"
+spotless             = "8.12.0"
+versionsPlugin       = "0.67.0"
 
 [libraries]
 # --- platforms -------------------------------------------------------------
@@ -70,4 +70,4 @@ observability      = ["boot-actuator", "micrometer-prometheus"]
 [plugins]
 spring-boot   = { id = "org.springframework.boot",   version.ref = "springBoot" }
 spotless      = { id = "com.diffplug.spotless",      version.ref = "spotless" }
-versions      = { id = "com.github.ben-manes.versions", version.ref = "versionsPlugin" }
+versions      = { id = "io.github.ben-manes.versions", version.ref = "versionsPlugin" }

@@ -34,8 +34,10 @@ RUN java -Djarmode=tools -jar app.jar extract --layers --launcher --destination 
 # ---------------------------------------------------------------- runtime
 FROM eclipse-temurin:25-jre AS runtime
 
-# curl for the healthcheck below; nothing else is added to the base image.
+# curl for the healthcheck below; nothing else is added to the base image. The upgrade is for the
+# Trivy scan in CI: the temurin image lags Ubuntu's security fixes.
 RUN apt-get update \
+    && apt-get upgrade -y \
     && apt-get install --no-install-recommends -y curl tzdata \
     && rm -rf /var/lib/apt/lists/*
 
