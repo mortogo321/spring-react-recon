@@ -23,7 +23,7 @@ permissions:
 
 env:
   JAVA_VERSION: '25'
-  BUN_VERSION: '1.4.4'
+  BUN_VERSION: '1.5.0'
 
 jobs:
   backend:
@@ -208,6 +208,8 @@ jobs:
           tags: spring-react-recon-${{ matrix.image }}:ci
           cache-from: type=gha,scope=${{ matrix.image }}
           cache-to: type=gha,mode=max,scope=${{ matrix.image }}
+          # The runtime stage upgrades the OS packages; a cached layer would keep the old ones.
+          no-cache-filters: runtime
 
       - name: Trivy image scan
         uses: aquasecurity/trivy-action@v0.36.0
