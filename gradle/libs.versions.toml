@@ -3,7 +3,7 @@
 # the few entries below that duplicate a managed dependency are deliberate upgrades.
 [versions]
 java                 = "26"
-springBoot           = "4.1.2"
+springBoot           = "4.1.4"
 mybatisSpringBoot    = "4.1.0"
 springdoc            = "3.2.0"
 ojdbc                = "23.26.4.0.0"
