@@ -41,6 +41,10 @@ RUN apt-get update \
     && apt-get install --no-install-recommends -y curl tzdata \
     && rm -rf /var/lib/apt/lists/*
 
+# pebble is Ubuntu's service manager. It comes with the base image, outside any apt package, so the
+# upgrade above cannot patch it. Nothing here runs it: the entrypoint is java.
+RUN rm -f /usr/bin/pebble
+
 # A fixed uid rather than a name, so a bind-mounted volume has predictable ownership.
 RUN groupadd --system --gid 10001 recon \
     && useradd --system --uid 10001 --gid recon --home /app --shell /usr/sbin/nologin recon
