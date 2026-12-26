@@ -7,6 +7,9 @@ updates:
       day: monday
     open-pull-requests-limit: 5
     labels: [dependencies]
+    groups:
+      gradle:
+        patterns: ["*"]
   - package-ecosystem: bun
     directory: /frontend
     schedule:
@@ -14,6 +17,9 @@ updates:
       day: monday
     open-pull-requests-limit: 5
     labels: [dependencies]
+    groups:
+      bun:
+        patterns: ["*"]
   # The Dockerfiles live under docker/; pointing this at / made every weekly run fail with
   # "No Dockerfiles nor Kubernetes YAML found in /".
   - package-ecosystem: docker
@@ -23,6 +29,9 @@ updates:
       day: monday
     open-pull-requests-limit: 5
     labels: [dependencies]
+    groups:
+      docker:
+        patterns: ["*"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
@@ -30,6 +39,9 @@ updates:
       day: monday
     open-pull-requests-limit: 5
     labels: [dependencies]
+    groups:
+      github-actions:
+        patterns: ["*"]
   - package-ecosystem: docker-compose
     directory: /
     schedule:
@@ -37,3 +49,10 @@ updates:
       day: monday
     open-pull-requests-limit: 5
     labels: [dependencies]
+    # Stay on MySQL 9; a new major needs a data migration.
+    ignore:
+      - dependency-name: mysql
+        update-types: ["version-update:semver-major"]
+    groups:
+      docker-compose:
+        patterns: ["*"]
