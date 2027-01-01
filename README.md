@@ -238,3 +238,7 @@ time blocked on two databases, which is the workload virtual threads exist for a
 to guess a pool size. The console is React with MUI and Redux Toolkit, built and tested with bun.
 Exact versions live in `gradle/libs.versions.toml` and `frontend/package.json`, which are the single
 source of truth for them.
+
+Three versions are held back on purpose. Spring Boot stays on 4.1 and springdoc on 3.2.0 until a
+released `mybatis-spring-boot-starter` supports Boot 4.2; springdoc 3.2.1 is already built on 4.2.
+MySQL stays on 9, because a new major needs a data migration.
